@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NFT Linker</title>
+<style>
+body { font-family: sans-serif; background:#111; color:#eee; margin:20px; }
+input, button { width:100%; padding:10px; margin:5px 0; font-size:16px; }
+pre { background:#222; padding:10px; overflow-x:auto; white-space:pre-wrap; word-break:break-all; }
+</style>
+</head>
+<body>
+<h2>Генератор ссылок</h2>
+<input id="url" placeholder="https://www.tiktok.com/@user/video/123">
+<input id="user" placeholder="username">
+<button onclick="gen()">Создать</button>
+<pre id="out"></pre>
+
+<script>
+function gen() {
+  const url = document.getElementById('url').value;
+  const user = document.getElementById('user').value || 'user';
+  const encoded = encodeURIComponent(url);
+  const base = location.origin + location.pathname.replace(/index\.html$/, '');
+  const link = `${base}redirect.html?u=${encoded}&n=${user}`;
+  document.getElementById('out').textContent = JSON.stringify({ short_link: link }, null, 2);
+}
+</script>
+</body>
+</html>
