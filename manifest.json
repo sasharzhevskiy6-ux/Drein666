@@ -1,9 +1,14 @@
 {
-  "name": "TikTok Link",
+  "id": "./",
+  "name": "TikTok",
   "short_name": "TikTok",
   "description": "Quick link generator",
   "start_url": "./index.html",
+  "scope": "./",
   "display": "standalone",
+  "orientation": "portrait",
+  "lang": "ru",
+  "dir": "ltr",
   "background_color": "#000000",
   "theme_color": "#000000",
   "icons": [
