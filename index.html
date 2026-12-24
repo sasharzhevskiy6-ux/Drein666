@@ -7,7 +7,7 @@
 <style>
 body { font-family: sans-serif; background:#111; color:#eee; margin:20px; }
 input, button { width:100%; padding:10px; margin:5px 0; font-size:16px; }
-pre { background:#222; padding:10px; overflow-x:auto; white-space:pre-wrap; word-break:break-all; }
+a { color:#4af; word-break:break-all; }
 </style>
 </head>
 <body>
@@ -15,7 +15,7 @@ pre { background:#222; padding:10px; overflow-x:auto; white-space:pre-wrap; word
 <input id="url" placeholder="https://www.tiktok.com/@user/video/123">
 <input id="user" placeholder="username">
 <button onclick="gen()">Создать</button>
-<pre id="out"></pre>
+<div id="out"></div>
 
 <script>
 function gen() {
@@ -23,8 +23,8 @@ function gen() {
   const user = document.getElementById('user').value || 'user';
   const encoded = encodeURIComponent(url);
   const base = location.origin + location.pathname.replace(/index\.html$/, '');
-  const link = `${base}redirect.html?u=${encoded}&n=${user}`;
-  document.getElementById('out').textContent = JSON.stringify({ short_link: link }, null, 2);
+  const link = `${base}r.html?u=${encoded}&n=${user}`;
+  document.getElementById('out').innerHTML = `<p>Ваша ссылка:</p><a href="${link}" target="_blank">${link}</a>`;
 }
 </script>
 </body>
