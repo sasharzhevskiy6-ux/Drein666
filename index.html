@@ -3,7 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>NFT Linker</title>
+<title>TikTok Link</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#000000">
 <style>
 body { font-family: sans-serif; background:#111; color:#eee; margin:20px; }
 input, button { width:100%; padding:10px; margin:5px 0; font-size:16px; }
@@ -18,13 +20,20 @@ a { color:#4af; word-break:break-all; }
 <div id="out"></div>
 
 <script>
+function toB64(s) {
+  return btoa(unescape(encodeURIComponent(s))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+}
 function gen() {
-  const url = document.getElementById('url').value;
-  const user = document.getElementById('user').value || 'user';
-  const encoded = encodeURIComponent(url);
+  const url = document.getElementById('url').value.trim();
+  const user = document.getElementById('user').value.trim() || 'user';
+  if (!url) { document.getElementById('out').innerHTML = '<p>Вставь ссылку</p>'; return; }
+  const code = toB64(JSON.stringify({ u: url, n: user }));
   const base = location.origin + location.pathname.replace(/index\.html$/, '');
-  const link = `${base}r.html?u=${encoded}&n=${user}`;
+  const link = `${base}r.html?id=${code}`;
   document.getElementById('out').innerHTML = `<p>Ваша ссылка:</p><a href="${link}" target="_blank">${link}</a>`;
+}
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('./sw.js');
 }
 </script>
 </body>
